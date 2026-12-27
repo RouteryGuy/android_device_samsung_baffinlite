@@ -32,9 +32,6 @@ PRODUCT_COPY_FILES += \
 # Packages
 PRODUCT_PACKAGES += \
     charger_res_images \
-    SamsungDoze \
-    SamsungServiceMode \
-    Torch
 
 # Filesystem management tools
 PRODUCT_PACKAGES += \
@@ -49,7 +46,6 @@ PRODUCT_PACKAGES += \
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
-    dhcpcd.conf \
     hostapd \
     wpa_supplicant \
     wpa_supplicant.conf
@@ -58,7 +54,6 @@ $(call inherit-product, hardware/broadcom/wlan/bcmdhd/config/config-bcm.mk)
 
 # Stlport
 PRODUCT_PACKAGES += \
-    libstlport
 
 # GPS
 PRODUCT_PACKAGES += \
@@ -117,7 +112,6 @@ PRODUCT_COPY_FILES += \
 # for pages saved on previous versions of the OS to be
 # viewed on the current OS.
 PRODUCT_PACKAGES += \
-    libskia_legacy
 
 # System properties
 $(call inherit-product, device/samsung/baffinlite/system_prop.mk)
@@ -126,9 +120,29 @@ $(call inherit-product, device/samsung/baffinlite/system_prop.mk)
 $(call inherit-product, frameworks/native/build/phone-hdpi-512-dalvik-heap.mk)
 
 # Texture config
-$(call inherit-product, frameworks/native/build/phone-xxhdpi-2048-hwui-memory.mk)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk)
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
 PRODUCT_NAME := full_baffinlite
 PRODUCT_DEVICE := baffinlite
+
+# Android 8.1 Treble/HIDL Passthrough Manifest & HAL Wrappers
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/manifest.xml:system/vendor/manifest.xml
+
+PRODUCT_PACKAGES += \
+    android.hardware.audio@2.0-impl \
+    android.hardware.audio.effect@2.0-impl \
+    android.hardware.bluetooth@1.0-impl \
+    android.hardware.camera.provider@2.4-impl \
+    camera.device@1.0-impl \
+    android.hardware.gnss@1.0-impl \
+    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.composer@2.1-impl \
+    android.hardware.light@2.0-impl \
+    android.hardware.power@1.0-impl \
+    android.hardware.sensors@1.0-impl \
+    android.hardware.vibrator@1.0-impl \
+    android.hardware.wifi@1.0-service \
+    android.hardware.memtrack@1.0-impl

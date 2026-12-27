@@ -504,8 +504,6 @@ on property:dev.bootcomplete=1
     write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 90
     write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay 40000
 
-service battery_charger /charger
-    class charger
 
 # Bluetooth LE 2 wired Test
 service LE_dut_cmd_on /system/bin/bttestintf enable
@@ -551,3 +549,11 @@ on property:sys.perf.profile=2
 # Baffinlite: force performance governor once boot completes (wins over sys.perf.profile)
 on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
+
+on charger
+    class_start charger
+
+service charger /sbin/healthd -c
+    class charger
+    critical
+    seclabel u:r:healthd:s0

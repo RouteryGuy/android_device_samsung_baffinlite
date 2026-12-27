@@ -60,3 +60,7 @@
 
 # SYSTEM Status
 /dev/block/mmcblk0p8        0660   system     root  
+# Android 8.1 Treble multi-domain Binder nodes
+/dev/binder               0666   root       root
+/dev/hwbinder             0666   root       root
+/dev/vndbinder            0666   root       root

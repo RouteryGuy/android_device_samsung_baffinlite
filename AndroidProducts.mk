@@ -1,7 +1,7 @@
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/cm.mk
+    $(LOCAL_DIR)/lineage.mk
 
 COMMON_LUNCH_CHOICES := \
-    cm_baffinlite-userdebug \
-    cm_baffinlite-user \
-    cm_baffinlite-eng
+    lineage_baffinlite-userdebug \
+    lineage_baffinlite-user \
+    lineage_baffinlite-eng

@@ -19,8 +19,8 @@ ARCH_ARM_HAVE_VFP             := true
 ARCH_ARM_HAVE_NEON            := true
 ARCH_ARM_HAVE_TLS_REGISTER    := true
 
-TARGET_GLOBAL_CFLAGS     += -mtune=cortex-a7 -mfpu=neon -mfloat-abi=softfp
-TARGET_GLOBAL_CPPFLAGS   += -mtune=cortex-a7 -mfpu=neon -mfloat-abi=softfp
+# TARGET_GLOBAL_CFLAGS     += -mtune=cortex-a7 -mfpu=neon -mfloat-abi=softfp
+# TARGET_GLOBAL_CPPFLAGS   += -mtune=cortex-a7 -mfpu=neon -mfloat-abi=softfp
 
 BOARD_VENDOR := samsung
 
@@ -54,7 +54,7 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1610334208
 BOARD_SYSTEMIMAGE_JOURNAL_SIZE := 0
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 5767168000
 
-BOARD_HARDWARE_CLASS := hardware/samsung/cmhw/ device/samsung/baffinlite/cmhw/
+BOARD_HARDWARE_CLASS := hardware/samsung/lineagehw/ device/samsung/baffinlite/cmhw/
 BOARD_CACHEIMAGE_PARTITION_SIZE := 1308622848
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_FLASH_BLOCK_SIZE := 131072
@@ -83,12 +83,12 @@ BOARD_USE_MHEAP_SCREENSHOT := true
 BOARD_EGL_WORKAROUND_BUG_10194508 := true
 TARGET_RUNNING_WITHOUT_SYNC_FRAMEWORK := true
 TARGET_REQUIRES_SYNCHRONOUS_SETSURFACE := true
-COMMON_GLOBAL_CFLAGS += -DNEEDS_VECTORIMPL_SYMBOLS -DCAPRI_HWC -DJAVA_HWC -DADD_LEGACY_ACQUIRE_BUFFER_SYMBOL -DDISABLE_ASHMEM_TRACKING
+# COMMON_GLOBAL_CFLAGS += -DNEEDS_VECTORIMPL_SYMBOLS -DCAPRI_HWC -DJAVA_HWC -DADD_LEGACY_ACQUIRE_BUFFER_SYMBOL -DDISABLE_ASHMEM_TRACKING
 
 # For any future devlopers, no, we don't need to add the JB Compact Symbols flag, unless you wanna suffer for 6 hours asking yourself "Why do I even exist?"... (So, don't do it, please :) (Proof: This tree))
 
 # CMHW
-BOARD_HARDWARE_CLASS := hardware/samsung/cmhw/ device/samsung/baffinlite/cmhw/
+BOARD_HARDWARE_CLASS := hardware/samsung/lineagehw/ device/samsung/baffinlite/cmhw/
 
 # RIL
 BOARD_RIL_CLASS := ../../../device/samsung/baffinlite/ril/
@@ -135,9 +135,11 @@ TARGET_BOOTANIMATION_PRELOAD := true
 TARGET_BOOTANIMATION_TEXTURE_CACHE := true
 
 # jemalloc causes a lot of random crash on free()
-MALLOC_IMPL := dlmalloc
+MALLOC_SVELTE := true
 
 # SELinux
 BOARD_SEPOLICY_DIRS += device/samsung/baffinlite/sepolicy
 
 # (Well, there is a man here.)
+BOARD_KERNEL_IMAGE_NAME := zImage
+BOARD_CHARGER_DISABLE_INIT_BLANK := true

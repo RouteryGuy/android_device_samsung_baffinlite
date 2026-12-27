@@ -76,8 +76,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # ART
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.dex2oat-flags=--no-watch-dog \
-    dalvik.vm.image-dex2oat-filter=verify-at-runtime \
-    dalvik.vm.dex2oat-filter=verify-at-runtime
+    dalvik.vm.image-dex2oat-filter=quicken \
+    dalvik.vm.dex2oat-filter=quicken
 
 # Dalvik heap
 PRODUCT_PROPERTY_OVERRIDES += \

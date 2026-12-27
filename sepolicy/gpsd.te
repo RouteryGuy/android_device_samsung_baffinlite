@@ -1,3 +1,7 @@
+type gpsd, domain;
+type gpsd_exec, file_type, exec_type;
+init_daemon_domain(gpsd)
+
 allow gpsd gps_data_file:dir rw_dir_perms;
 allow gpsd gps_data_file:file create_file_perms;
 allow gpsd gps_data_file:fifo_file create_file_perms;
