@@ -24,18 +24,18 @@ patch
 from the device tree folder (device/samsung/baffinlite).
 
 ## Credits: 
-Alexandre4119 (me)
+RouteryGuy (me)
 
 
 
 
 
-Knuxdroid (the trees are forked from them)
+Alexandre4119 (the trees are forked from them)
 
 
 
 
 and everyone else I forgot to mention!
 
-# Happy building!
+# Happy building! (With the pain of Broadcom)
 
